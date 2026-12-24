@@ -81,7 +81,7 @@ if (isset($_GET['id'])) {
         </section>
 
 
-        <!-- STATISTIQUES -->
+       
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
 
             <div class="bg-white p-6 rounded-2xl shadow-sm border">
@@ -139,141 +139,16 @@ if (isset($_GET['id'])) {
                 </div>
 
               
-                <button type="button"
-                    onclick="document.getElementById('ajoutDialog').showModal()"
-                    class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl">
+               
+                <a href="ajouter.php"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl inline-block">
                     + Ajouter une formation
-                </button>
+                </a>
                 
-                <dialog id="ajoutDialog" class="rounded-2xl p-6 md:p-8 shadow-xl w-11/12 max-w-4xl">
-                    <section id="ajouter" class="mt-16 bg-white p-6 md:p-8 rounded-2xl shadow-sm border">
-
-                        <h2 class="text-2xl font-bold text-gray-900">
-                            Ajouter une formation
-                        </h2>
-
-                        <p class="text-gray-500 mt-2 mb-8">
-                            Veuillez remplir les informations ci-dessous.
-                        </p>
-
-                        <form  action="ajouter.php" method="POST"  class="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-                            <div>
-                                <label class="block text-sm font-semibold mb-2">Intitulé *</label>
-                                <input type="text" name="intitule" required
-                                        placeholder="Nom de la formation"
-                                        class="w-full border rounded-xl p-3">
-                            </div>
-
-                            <div>
-                                <label class="block text-sm font-semibold mb-2">Catégorie *</label>
-                                <select name="categorie_id" required class="w-full border rounded-xl p-3">
-                                    
-                                    <option value="1">Développement Web</option>
-                                    <option value="2">Design</option>
-                                    <option value="3">Marketing Digital</option>
-                                    <option value="4">Data</option>
-                                    <option value="5">Management</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label class="block text-sm font-semibold mb-2">Nom du formateur *</label>
-                                <select name="formateur_id" required class="w-full border rounded-xl p-3">
-                                    
-                                    <option value="1">Ahmed Benali</option>
-                                    <option value="2">Sara El Amrani</option>
-                                    <option value="3">Youssef Karim</option>
-                                    <option value="4">Nadia Fassi</option>
-                                    <option value="5">Omar Tazi</option>
-                                    <option value="6">Salma Idrissi</option>
-                                    <option value="7">Mehdi Alaoui</option>
-                                    <option value="8">Karim Bennis</option>
-                                    <option value="9">Lina Chraibi</option>
-                                    <option value="10">Amine Haddad</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label class="block text-sm font-semibold mb-2">Niveau *</label>
-                                <select name="niveau" required class="w-full border rounded-xl p-3">
-
-                                    <option value="Debutant">Débutant</option>
-                                    <option value="Intermédiaire">Intermédiaire</option>
-                                    <option value="Avance">Avancé</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label class="block text-sm font-semibold mb-2">Durée (heures) *</label>
-                                <input type="number" name="duree" min="1" required
-                                        class="w-full border rounded-xl p-3">
-                            </div>
-
-                            <div>
-                                <label class="block text-sm font-semibold mb-2">Prix (DH) *</label>
-                                <input type="number" name="prix" min="0" required
-                                        class="w-full border rounded-xl p-3">
-                            </div>
-
-                            <div>
-                                <label class="block text-sm font-semibold mb-2">Date de début *</label>
-                                <input type="date" name="date_debut" required
-                                        class="w-full border rounded-xl p-3">
-                            </div>
-
-                            <div>
-                                <label class="block text-sm font-semibold mb-2">Nombre de places *</label>
-                                <input type="number" name="places" min="1" required
-                                        class="w-full border rounded-xl p-3">
-                            </div>
-
-                            <div>
-                                <label class="block text-sm font-semibold mb-2">URL de l'image *</label>
-                                <input type="url" name="imagee" required
-                                        placeholder="https://exemple.com/image.jpg"
-                                        class="w-full border rounded-xl p-3">
-                            </div>
-
-                            <div>
-                                <label class="block text-sm font-semibold mb-2">Statut *</label>
-                                <select name="statut" required class="w-full border rounded-xl p-3">
-                                    <option>Disponible</option>
-                                    <option>Complet</option>
-                                    <option>Annulé</option>
-                                </select>
-                            </div>
-
-                            <div class="md:col-span-2">
-                                <label class="block text-sm font-semibold mb-2">Description *</label>
-                                <textarea name="descri_ption" rows="4" required
-                                            placeholder="Description de la formation..."
-                                            class="w-full border rounded-xl p-3"></textarea>
-                            </div>
-
-                            <div class="md:col-span-2 flex justify-end gap-3">
-
-                                <button type="reset"
-                                        class="px-6 py-3 border rounded-xl hover:bg-gray-50">
-                                    Réinitialiser
-                                </button>
-
-                                <button type="submit"
-                                        class="px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700">
-                                    Enregistrer la formation
-                                </button>
-
-                            </div>
-
-                        </form>
-
-                    </section>
-
-                    
-                </dialog>
+                
 <?php if ($formation): ?>
 
-<section class="bg-white p-6 rounded-2xl shadow border mt-8">
+<!-- <section class="bg-white p-6 rounded-2xl shadow border mt-8">
 
     <h2 class="text-2xl font-bold mb-6">
         Modifier une formation
@@ -407,9 +282,9 @@ if (isset($_GET['id'])) {
 
     </form>
                 
-</dialog>
+    </dialog>
 
-</section>
+</section> -->
 
 <?php endif; ?>
 
@@ -446,12 +321,24 @@ if (isset($_GET['id'])) {
             </div>
 
 
-            <!-- CARTES DES FORMATIONS -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-
-            <!-- FORMATION 1 -->
-           <?php include 'cards.php'; ?>
+           
+           
               
+           
+
+        </section>
+
+        <section>
+            <?php include 'cards.php'; ?>
+            
+            <div class="w-full max-w-7xl mx-auto px-6">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
+
+                    <!-- Tes cartes PHP ici -->
+
+                </div>
+
             </div>
 
         </section>
