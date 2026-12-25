@@ -1,7 +1,7 @@
 <?php
 require_once 'db.php';
 
-// 1. Enregistrer les modifications
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['enregistrer'])) {
 
     $id = (int) $_POST['id'];
@@ -41,14 +41,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['enregistrer'])) {
     exit;
 }
 
-// 2. Récupérer l'identifiant depuis l'URL
+
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
 if (!$id) {
     die("Identifiant de formation invalide.");
 }
 
-// 3. Récupérer la formation depuis la base de données
+
 $sql = "SELECT * FROM formations WHERE id = :id";
 $stmt = $connect->prepare($sql);
 $stmt->execute([':id' => $id]);
@@ -83,11 +83,8 @@ if (!$formation) {
             Skill<span class="text-gray-900">Hub</span>
         </a>
 
-        <nav class="hidden md:flex gap-8">
-            <a href="index.php" class="text-gray-600 hover:text-blue-600">Accueil</a>
-            <a href="index.php#formations" class="text-gray-600 hover:text-blue-600">Formations</a>
-            <a href="ajouter.php" class="text-gray-600 hover:text-blue-600">Ajouter</a>
-        </nav>
+       
+    
 
         <a href="index.php"
            class="bg-blue-600 text-white px-5 py-2 rounded-xl">
