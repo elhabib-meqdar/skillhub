@@ -45,14 +45,10 @@ if (isset($_GET['id'])) {
                 Skill<span class="text-gray-900">Hub</span>
             </h1>
 
-            <nav class="hidden md:flex gap-8 text-gray-600 font-medium">
-                <a href="#" class="text-blue-600">Accueil</a>
-                <a href="#formations" class="hover:text-blue-600">Formations</a>
-                <a href="#ajouter" class="hover:text-blue-600">Ajouter</a>
-            </nav>
+            
 
             <div class="bg-blue-100 text-blue-700 rounded-full w-11 h-11 flex items-center justify-center font-bold">
-               <?php echo htmlspecialchars($resultat['nom_complet'] ?? ''); ?>
+               AD
             </div>
 
         </div>
@@ -335,7 +331,7 @@ if (isset($_GET['id'])) {
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
 
-                    <!-- Tes cartes PHP ici -->
+    
 
                 </div>
 
@@ -344,7 +340,7 @@ if (isset($_GET['id'])) {
         </section>
 
 
-        <!-- FORMULAIRE D'AJOUT -->
+      
         
 
 
