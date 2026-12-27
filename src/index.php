@@ -2,6 +2,18 @@
 require_once 'db.php';
 
 
+$count = $connect->query("SELECT COUNT(*) FROM formations");
+$totalFormations = $count->fetchColumn();
+
+$dis = $connect->query("SELECT COUNT(*) FROM formations WHERE statut= 'Disponible' ");
+$forDisponibles = $dis->fetchColumn();
+
+$comp = $connect->query("SELECT COUNT(*) FROM formations WHERE statut= 'Complet' ");
+$forcompletes = $comp->fetchColumn();
+
+$moy = $connect->query("SELECT AVG(prix) FROM formations");
+$moyen = $moy->fetchColumn();
+
 $cod = $connect->query(
     "SELECT nom_complet FROM formateurs WHERE id = 5"
 );
@@ -45,6 +57,10 @@ if (isset($_GET['id'])) {
                 Skill<span class="text-gray-900">Hub</span>
             </h1>
 
+            <a href="dashboard.php"
+            class="bg-yellow-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg">
+                dashboard
+            </a>
             
 
             <div class="bg-blue-100 text-blue-700 rounded-full w-11 h-11 flex items-center justify-center font-bold">
@@ -69,6 +85,7 @@ if (isset($_GET['id'])) {
                 Gestion des formations
             </h2>
 
+            
             <p class="text-gray-500 mt-3 max-w-2xl">
                 Bienvenue sur SkillHub. Consultez, organisez et gérez
                 facilement l'ensemble de votre catalogue de formations.
@@ -85,7 +102,9 @@ if (isset($_GET['id'])) {
                     <p class="text-gray-500">Total des formations</p>
                     <span class="text-2xl">📚</span>
                 </div>
-                <h3 class="text-3xl font-bold mt-3">24</h3>
+                <h3 class="text-3xl font-bold mt-3">
+                    <?= $totalFormations ?>
+                </h3>
                 <p class="text-sm text-gray-400 mt-2">Formations enregistrées</p>
             </div>
 
@@ -94,7 +113,9 @@ if (isset($_GET['id'])) {
                     <p class="text-gray-500">Disponibles</p>
                     <span class="text-2xl">✅</span>
                 </div>
-                <h3 class="text-3xl font-bold text-green-600 mt-3">18</h3>
+                <h3 class="text-3xl font-bold text-green-600 mt-3">
+                    <?= $forDisponibles ?>
+                </h3>
                 <p class="text-sm text-gray-400 mt-2">Formations ouvertes</p>
             </div>
 
@@ -103,16 +124,20 @@ if (isset($_GET['id'])) {
                     <p class="text-gray-500">Formations complètes</p>
                     <span class="text-2xl">👥</span>
                 </div>
-                <h3 class="text-3xl font-bold text-orange-500 mt-3">04</h3>
+                <h3 class="text-3xl font-bold text-orange-500 mt-3">
+                    <?= $forcompletes ?>
+                </h3>
                 <p class="text-sm text-gray-400 mt-2">Places épuisées</p>
             </div>
 
             <div class="bg-white p-6 rounded-2xl shadow-sm border">
                 <div class="flex justify-between">
-                    <p class="text-gray-500">Prix moyen</p>
+                    <p class="text-gray-500">Prix moyen par DH</p>
                     <span class="text-2xl">💰</span>
                 </div>
-                <h3 class="text-3xl font-bold text-blue-600 mt-3">850 DH</h3>
+                <h3 class="text-3xl font-bold text-blue-600 mt-3">
+               <?= number_format((float)$moyen, 2, ',', ' ') ?> DH
+                </h3>
                 <p class="text-sm text-gray-400 mt-2">Par formation</p>
             </div>
 
@@ -144,157 +169,23 @@ if (isset($_GET['id'])) {
                 
 <?php if ($formation): ?>
 
-<!-- <section class="bg-white p-6 rounded-2xl shadow border mt-8">
 
-    <h2 class="text-2xl font-bold mb-6">
-        Modifier une formation
-    </h2>
-
-    <dialog id="modDialog" class="rounded-2xl p-6 md:p-8 shadow-xl w-11/12 max-w-4xl">
-
-
-    <h2 class="text-2xl font-bold text-gray-900">
-        Modifier une formation
-    </h2>
-
-    <p class="text-gray-500 mt-2 mb-8">
-        Veuillez modifier les informations ci-dessous.
-    </p>
-
-    <form  action="modification.php" method="POST"  class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <input type="hidden" name="id"
-            value="<?= $formation['id'] ?>">
-
-        <div>
-            <label class="block text-sm font-semibold mb-2">Intitulé *</label>
-            <input type="text" name="intitule"
-                class="w-full border rounded-xl p-3"
-                value="<?= htmlspecialchars($formation['intitule']) ?>">
-        </div>
-
-        <div>
-            <label class="block text-sm font-semibold mb-2">Catégorie *</label>
-            <select name="categorie_id" required class="w-full border rounded-xl p-3">
-                
-                <option value="1">Développement Web</option>
-                <option value="2">Design</option>
-                <option value="3">Marketing Digital</option>
-                <option value="4">Data</option>
-                <option value="5">Management</option>
-            </select>
-        </div>
-
-        <div>
-            <label class="block text-sm font-semibold mb-2">Nom du formateur *</label>
-            <select name="formateur_id" required class="w-full border rounded-xl p-3">
-                
-                <option value="1">Ahmed Benali</option>
-                <option value="2">Sara El Amrani</option>
-                <option value="3">Youssef Karim</option>
-                <option value="4">Nadia Fassi</option>
-                <option value="5">Omar Tazi</option>
-                <option value="6">Salma Idrissi</option>
-                <option value="7">Mehdi Alaoui</option>
-                <option value="8">Karim Bennis</option>
-                <option value="9">Lina Chraibi</option>
-                <option value="10">Amine Haddad</option>
-            </select>
-        </div>
-
-        <div>
-            <label class="block text-sm font-semibold mb-2">Niveau *</label>
-            <select name="niveau" required class="w-full border rounded-xl p-3">
-
-                <option value="Debutant">Débutant</option>
-                <option value="Intermédiaire">Intermédiaire</option>
-                <option value="Avance">Avancé</option>
-            </select>
-        </div>
-
-        <div>
-            <label class="block text-sm font-semibold mb-2">Durée (heures) *</label>
-            <input type="number" name="duree" min="1"
-                class="w-full border rounded-xl p-3"
-                value="<?= $formation['duree'] ?>">
-        </div>
-
-        <div>
-            <label class="block text-sm font-semibold mb-2">Prix (DH) *</label>
-            <input type="number" name="prix" min="0" 
-                value="<?= $formation['prix'] ?>"
-                class="w-full border rounded-xl p-3">
-        </div>
-
-        <div>
-            <label class="block text-sm font-semibold mb-2">Date de début *</label>
-            <input type="date" name="date_debut" 
-                value="<?= $formation['date_debut'] ?>"
-                class="w-full border rounded-xl p-3">
-        </div>
-
-        <div>
-            <label class="block text-sm font-semibold mb-2">Nombre de places *</label>
-            <input type="number" name="places" min="1" 
-                value="<?= $formation['places'] ?>"
-                class="w-full border rounded-xl p-3">
-        </div>
-
-        <div>
-            <label class="block text-sm font-semibold mb-2">URL de l'image *</label>
-            <input type="url" name="imagee" required
-                value="<?= htmlspecialchars($formation['imagee']) ?>"
-                class="w-full border rounded-xl p-3">
-        </div>
-
-        <div>
-            <label class="block text-sm font-semibold mb-2">Statut *</label>
-            <select name="statut" required class="w-full border rounded-xl p-3">
-                <option>Disponible</option>
-                <option>Complet</option>
-                <option>Annulé</option>
-            </select>
-        </div>
-
-        <div class="md:col-span-2">
-            <label class="block text-sm font-semibold mb-2">Description *</label>
-            <input name="descri_ption" rows="4" 
-                value="<?= htmlspecialchars($formation['descri_ption']) ?>"      
-                class="w-full border rounded-xl p-3">
-        </div>
-
-        <div class="md:col-span-2 flex justify-end gap-3">
-
-            <button type="reset"
-                    class="px-6 py-3 border rounded-xl hover:bg-gray-50">
-                Réinitialiser
-            </button>
-
-            <button type="submit"
-                    class="px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700">
-                Enregistrer la formation
-            </button>
-
-        </div>
-
-    </form>
-                
-    </dialog>
-
-</section> -->
 
 <?php endif; ?>
 
             </div>
 
 
-            <!-- RECHERCHE ET FILTRES -->
-            <div class="bg-white p-5 rounded-2xl shadow-sm border mb-8">
+         
+            <form method="get"
+            class="bg-white p-5 rounded-2xl shadow-sm border mb-8">
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-                    <input type="search"
-                           placeholder="Rechercher une formation..."
-                           class="border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="text"
+                        name="recherche"
+                        placeholder="Rechercher une formation..."
+                        class="border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
 
                     <select class="border rounded-xl px-4 py-3 text-gray-600">
                         <option>Toutes les catégories</option>
@@ -305,16 +196,16 @@ if (isset($_GET['id'])) {
                         <option>Management</option>
                     </select>
 
-                    <select class="border rounded-xl px-4 py-3 text-gray-600">
-                        <option>Tous les statuts</option>
-                        <option>Disponible</option>
-                        <option>Complet</option>
-                        <option>Annulé</option>
+                    <select class="border rounded-xl px-4 py-3 text-gray-600" name="status">
+                        <option value="" >Tous les statuts</option>
+                        <option value="Disponible">Disponible</option>
+                        <option value="Complet">Complet</option>
+                        <option value="Annulé">Annulé</option>
                     </select>
 
                 </div>
 
-            </div>
+            </form>
 
 
            

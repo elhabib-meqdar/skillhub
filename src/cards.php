@@ -2,7 +2,7 @@
 <?php
 require_once 'db.php';
 
-$form = $connect->query("SELECT * FROM formations");
+$form = $connect->query("SELECT * FROM formations ");
 $formations = $form->fetchAll();
 ?>
 
@@ -14,7 +14,7 @@ $formations = $form->fetchAll();
                     hover:shadow-xl hover:-translate-y-1
                     transition duration-300">
 
-        <!-- Partie cliquable : détails -->
+       
         <a href="detail.php?id=<?= (int)$formation['id'] ?>"
            class="block group">
 
