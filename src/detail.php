@@ -6,9 +6,26 @@ $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$id) {
     die("Identifiant de formation invalide.");
 }
-$sql = "SELECT * FROM formations WHERE id = :id";
+$sql = "
+    SELECT 
+        formations.*,
+        categories.nom AS nom_categorie,
+        formateurs.nom_complet AS nom_formateur
+
+    FROM formations
+
+    INNER JOIN categories
+        ON formations.categorie_id = categories.id
+
+    INNER JOIN formateurs
+        ON formations.formateur_id = formateurs.id
+
+    WHERE formations.id = :id
+";
+
 $stmt = $connect->prepare($sql);
 $stmt->execute([':id' => $id]);
+
 $formation = $stmt->fetch();
 if (!$formation) {
     die("Formation introuvable.");
@@ -87,7 +104,7 @@ if (!$formation) {
 
                     <h2 class="text-2xl font-bold text-gray-900 mb-4">
                         Catégorie :
-                        <?php echo htmlspecialchars($formation['categorie_id'] ?? ''); ?>
+                        <?php echo htmlspecialchars($formation['nom_categorie'] ?? ''); ?>
                     </h2>
 
                     <p class="text-gray-600 leading-7">
@@ -100,7 +117,7 @@ if (!$formation) {
                         <div class="flex justify-between gap-4">
                             <span class="text-gray-500">Formateur</span>
                             <span class="font-semibold">
-                                <?php echo htmlspecialchars($formation['formateur_id'] ?? ''); ?>
+                                <?php echo htmlspecialchars($formation['nom_formateur'] ?? ''); ?>
                             </span>
                         </div>
 

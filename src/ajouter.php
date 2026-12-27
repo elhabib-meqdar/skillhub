@@ -1,12 +1,13 @@
 <?php
 require_once 'db.php';
 
+$errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-
-    $intitule = $_POST['intitule'] ?? '';
-    $descri_ption = $_POST['descri_ption'] ?? '';
+    // Récupération des données
+    $intitule = trim($_POST['intitule'] ?? '');
+    $descri_ption = trim($_POST['descri_ption'] ?? '');
     $categorie_id = $_POST['categorie_id'] ?? '';
     $formateur_id = $_POST['formateur_id'] ?? '';
     $niveau = $_POST['niveau'] ?? '';
@@ -14,38 +15,103 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $prix = $_POST['prix'] ?? '';
     $date_debut = $_POST['date_debut'] ?? '';
     $places = $_POST['places'] ?? '';
-    $imagee = $_POST['imagee'] ?? '';
+    $imagee = trim($_POST['imagee'] ?? '');
     $statut = $_POST['statut'] ?? '';
 
+    // Vérifier les champs vides
+    if ($intitule === '') {
+        $errors[] = "L'intitulé est obligatoire.";
+    }
 
-    $sql = "INSERT INTO formations
-    (intitule, descri_ption, categorie_id, formateur_id,
-    niveau, duree, prix, date_debut, places, imagee, statut)
-    VALUES
-    (:intitule, :descri_ption, :categorie, :formateur,
-    :niveau, :duree, :prix, :date_debut, :places, :imagee, :statut)";
+    if ($descri_ption === '') {
+        $errors[] = "La description est obligatoire.";
+    }
 
-    $form = $connect->prepare($sql);
+    if ($categorie_id === '' ||
+        filter_var($categorie_id, FILTER_VALIDATE_INT) === false ||
+        (int)$categorie_id <= 0) {
+        $errors[] = "La catégorie doit être un entier valide.";
+    }
 
-    $form->execute([
-        ':intitule' => $intitule,
-        ':descri_ption' => $descri_ption,
-        ':categorie' => $categorie_id,
-        ':formateur' => $formateur_id,
-        ':niveau' => $niveau,
-        ':duree' => $duree,
-        ':prix' => $prix,
-        ':date_debut' => $date_debut,
-        ':places' => $places,
-        ':imagee' => $imagee,
-        ':statut' => $statut
-    ]);
+    if ($formateur_id === '' ||
+        filter_var($formateur_id, FILTER_VALIDATE_INT) === false ||
+        (int)$formateur_id <= 0) {
+        $errors[] = "Le formateur doit être un entier valide.";
+    }
 
+    if ($niveau === '') {
+        $errors[] = "Le niveau est obligatoire.";
+    }
 
-    header("Location: index.php?ajout=success#formations");
-    exit;
+    if ($duree === '' ||
+        filter_var($duree, FILTER_VALIDATE_INT) === false ||
+        (int)$duree <= 0) {
+        $errors[] = "La durée doit être un entier supérieur à 0.";
+    }
+
+    if ($prix === '' || !is_numeric($prix) || $prix < 0) {
+        $errors[] = "Le prix doit être un nombre positif ou nul.";
+    }
+
+    if ($date_debut === '') {
+        $errors[] = "La date est obligatoire.";
+    }
+
+    if ($places === '' ||
+        filter_var($places, FILTER_VALIDATE_INT) === false ||
+        (int)$places <= 0) {
+        $errors[] = "Les places doivent être un entier supérieur à 0.";
+    }
+
+    if ($imagee === '' || !filter_var($imagee, FILTER_VALIDATE_URL)) {
+        $errors[] = "L'URL de l'image est invalide.";
+    }
+
+    if ($statut === '') {
+        $errors[] = "Le statut est obligatoire.";
+    }
+
+    // Vérifier les valeurs autorisées
+    if (!in_array($niveau, ['Debutant', 'Intermédiaire', 'Avance'], true)) {
+        $errors[] = "Niveau invalide.";
+    }
+
+    if (!in_array($statut, ['Disponible', 'Complet', 'Annule'], true)) {
+        $errors[] = "Statut invalide.";
+    }
+
+    // INSERT seulement si aucune erreur
+    if (empty($errors)) {
+
+        $sql = "INSERT INTO formations
+        (intitule, descri_ption, categorie_id, formateur_id,
+        niveau, duree, prix, date_debut, places, imagee, statut)
+        VALUES
+        (:intitule, :descri_ption, :categorie, :formateur,
+        :niveau, :duree, :prix, :date_debut, :places, :imagee, :statut)";
+
+        $form = $connect->prepare($sql);
+
+        $form->execute([
+            ':intitule' => $intitule,
+            ':descri_ption' => $descri_ption,
+            ':categorie' => $categorie_id,
+            ':formateur' => $formateur_id,
+            ':niveau' => $niveau,
+            ':duree' => $duree,
+            ':prix' => $prix,
+            ':date_debut' => $date_debut,
+            ':places' => $places,
+            ':imagee' => $imagee,
+            ':statut' => $statut
+        ]);
+
+        header("Location: index.php?ajout=success#formations");
+        exit;
+    }
 }
 ?>
+
 
 
 
@@ -210,6 +276,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </div>
 
                         <div class="md:col-span-2 flex justify-end gap-3">
+                            <?php if (!empty($errors)): ?>
+                                <div class="bg-red-100 text-red-700 p-4 rounded-xl mb-6">
+                                    <ul class="list-disc pl-5">
+                                        <?php foreach ($errors as $error): ?>
+                                            <li>
+                                                <?= htmlspecialchars($error) ?>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
+                            <?php endif; ?>
 
                             <button type="reset"
                                     class="px-6 py-3 border rounded-xl hover:bg-gray-50">
